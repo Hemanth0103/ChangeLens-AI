@@ -10,7 +10,8 @@ type JavaMethod = {
 type JavaClass = {
   name: string
   isInterface?: boolean
-  methods: JavaMethod[]
+  interface?: boolean
+  methods: (string | JavaMethod)[]
 }
 
 type AnalysisResult = {
@@ -239,7 +240,7 @@ function CodeAnalysis({ onClassesAnalyzed }: CodeAnalysisProps) {
                   }}
                 >
                   <h4>
-                    {javaClass.isInterface ? 'Interface' : 'Class'}:{' '}
+                    {(javaClass.interface ?? javaClass.isInterface) ? 'Interface' : 'Class'}:{' '}
                     {javaClass.name}
                   </h4>
 
@@ -252,7 +253,7 @@ function CodeAnalysis({ onClassesAnalyzed }: CodeAnalysisProps) {
                     <ul>
                       {javaClass.methods.map((method, methodIndex) => (
                         <li key={methodIndex}>
-                          {method.name}
+                          {typeof method === 'string' ? method : method.name}
                         </li>
                       ))}
                     </ul>
